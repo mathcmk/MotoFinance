@@ -8,6 +8,8 @@ import './Manutencoes.css'
 import CardIndicador from "../components/manutencao/CardsIndicador"
 import CardUltimaManutencao from "../components/manutencao/CardUltimaManutencao"
 import FormularioManutencao from "../components/manutencao/FormularioManutencao"
+import HistoricoManutencao from "../components/manutencao/HistoricoManutencao"
+import ResumoManutencao from "../components/manutencao/ResumoManutencao"
 
 
 function Manutencoes() {
@@ -62,9 +64,14 @@ function Manutencoes() {
     const [anoFormatar, mesFormatar, diaFormatar] = ultimaData.split('-')
     const dataUltimaManutencaoFormatada = ultimaData !== '' ? `${diaFormatar}/${mesFormatar}/${anoFormatar}` : '-------'
 
+    async function atualizarManutencoes() {
+
+        const manut = await buscarManutencoes()
+        setManutencoes(manut)
+    }
+
 
     useEffect(() => {
-        console.log('Carregando manutençõe...')
 
         buscarManutencoes()
             .then(dados => {
@@ -122,7 +129,18 @@ function Manutencoes() {
                 />
             </div>
 
-            <FormularioManutencao />
+            <div className="form-resumo">
+                <FormularioManutencao
+                    aoCadastrar={atualizarManutencoes}
+                />
+
+                <ResumoManutencao
+                    manutencoes={manutencoes}
+                />
+
+            </div>
+
+
         </main>
     )
 

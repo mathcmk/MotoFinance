@@ -2,22 +2,79 @@ import { BadgePlusIcon } from 'lucide-react'
 import { useState } from 'react'
 
 import './FormularioManutencao.css'
+import { cadastrarManutencao } from '../../api/manutencoesApi'
 
-function enviarFormularioManutenção(evento) {
-    evento.preventDefault()
 
-    console.log('formulário enviado')
-}
-function FormularioManutencao() {
+function FormularioManutencao({ aoCadastrar }) {
 
     const [servico, setServico] = useState('')
     const [data, setData] = useState('')
     const [valor, setValor] = useState('')
     const [quilometragem, setQuilometragem] = useState('')
     const [observacoes, setObservacoes] = useState('')
+    const [mensagemErro, setMensagemErro] = useState('')
+    const [mensagemSucesso, setMensagemSucesso] = useState('')
+    const [salvando, setSalvando] = useState(false)
 
 
 
+    async function enviarFormularioManutenção(evento) {
+        evento.preventDefault()
+
+        setMensagemErro('')
+        setMensagemSucesso('')
+
+        const valorReais = Number(valor)
+        const quilometragemConvertida = Number(quilometragem)
+
+        const valorCentavosConvertido = Math.round(valorReais * 100)
+
+        if(!Number.isInteger(quilometragemConvertida) || quilometragemConvertida < 0) {
+            setMensagemErro('❌ Valor de quilometragem inválido.')
+            return
+        }
+
+        if(!Number.isSafeInteger(valorCentavosConvertido) || valorCentavosConvertido <= 0) {
+            setMensagemErro('❌ Valor de gasto inválido.')
+            return
+        }
+
+        const novaManutencao = {
+            data,
+            servico,
+            valor_centavos: valorCentavosConvertido,
+            quilometragem: quilometragemConvertida,
+            observacoes
+        }
+
+        try {
+
+            setSalvando(true)
+
+            await cadastrarManutencao(novaManutencao)
+            
+            setMensagemSucesso('✅ Manutenção cadastrada com sucesso!')
+
+            setServico('')
+            setData('')
+            setValor('')
+            setQuilometragem('')
+            setObservacoes('')
+
+            try{
+                await aoCadastrar()
+            }catch(erro) {
+                console.error(erro)
+                setMensagemErro(`Manutenção salva, mas não foi possivel atualizar os indicadores.`)
+            }
+
+        } catch (erro) {
+            console.error(erro)
+            setMensagemErro(`❌ Erro ao salvar manutenção: ${erro.message}`)
+        } finally {
+            setSalvando(false)
+        }
+    }
 
 
     return (
@@ -117,11 +174,16 @@ function FormularioManutencao() {
             <button
                 className='botao-adicionar-manutencao'
                 type='submit'
+                disabled={salvando}
             >
-                Adicionar manutenção
+                {salvando ? 'Salvando manutenção' : 'Adicionar manutenção'}
             </button>
 
+            {mensagemSucesso &&
+                <p className='mensagem-sucesso-formulario'>{mensagemSucesso}</p>}
 
+            {mensagemErro &&
+                <p className='mensagem-erro-formulario'>{mensagemErro}</p>}
 
         </form>
     )

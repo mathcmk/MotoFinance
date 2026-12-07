@@ -1,0 +1,64 @@
+.resumo-manutencao {
+    background-color: white;
+    padding: 24px;
+    margin-top: 25px;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+}
+
+.cabecalho {
+    display: flex;
+    align-items: center;
+    font-size: 20px;
+    gap: 15px;
+    font-weight: 400;
+}
+
+.media-manutencao {
+    display: flex;
+    background-color: #FFDBBB;
+    padding: 18px;
+    align-items: center;
+    margin-top: 15px;
+    border: none;
+    border-radius: 15px;
+    gap: 20px;
+}
+
+.icone-chave-boca {
+    color: #FFA500;
+}
+
+.valor-media {
+    font-size: 40px;
+    font-weight: 900;
+}
+
+.dados-resumo-manutencoes {
+    display: flex;
+    flex-direction: column;
+    margin-top: 30px;
+}
+
+.indicadores {
+    display: flex;
+    padding: 15px;
+    border-top: 2px solid #e5e7eb;
+    gap: 20px;
+    align-items: center;
+}
+
+.indicadores-baixo {
+    display: flex;
+    padding: 15px;
+    border-top: 2px solid #e5e7eb;
+    border-bottom: 2px solid #e5e7eb;
+    gap: 20px;
+    align-items: center;
+}
+
+.indicadores span,
+.indicadores-baixo span {
+    margin-left: auto;
+    font-weight: 600;
+}

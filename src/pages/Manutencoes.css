@@ -6,7 +6,7 @@ body {
     padding: 24px;
 }
 
-.manutencoes-page header{
+.manutencoes-page header {
     margin-bottom: 24px;
 }
 
@@ -16,10 +16,15 @@ body {
     color: #18253F;
 }
 
-
-
 .cards-indicadores {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.form-resumo {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    align-items: stretch;
     gap: 16px;
 }
