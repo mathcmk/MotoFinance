@@ -149,7 +149,7 @@ function LancamentosSemanais() {
                         return {
                             ...lcmt,
                             ...lancamento
-                        } 
+                        }
                     }
 
                     return lcmt
@@ -250,27 +250,30 @@ function LancamentosSemanais() {
             </div>
 
 
-            <div className="lancamentos-linha-dados">
+            <div className='cards-inferiores'>
 
-                <div className="lancamentos-area-graficos">
+                <div className="lancamentos-linha-dados">
 
-                    <GraficoGanhosAplicativo
+                    <div className="lancamentos-area-graficos">
+
+                        <GraficoGanhosAplicativo
+                            lancamentos={lancamentosSemana}
+                        />
+
+                        <GraficoEvolucaoDiaria
+                            lancamentos={lancamentosSemana}
+                            inicioSemana={inicio}
+                        />
+
+                    </div>
+
+                    <TabelaLancamentos
                         lancamentos={lancamentosSemana}
-                    />
-
-                    <GraficoEvolucaoDiaria
-                        lancamentos={lancamentosSemana}
-                        inicioSemana={inicio}
+                        onExcluir={removerLancamento}
+                        onEditar={iniciarEdicao}
                     />
 
                 </div>
-
-                <TabelaLancamentos
-                    lancamentos={lancamentosSemana}
-                    onExcluir={removerLancamento}
-                    onEditar={iniciarEdicao}
-                />
-
             </div>
 
 

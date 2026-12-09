@@ -30,7 +30,7 @@ function ResumoManutencao({ manutencoes }) {
             ? somaIntervalos / intervalosValidos
             : 0
 
-    const mediaintervalorFormatada = `${Math.round(mediaIntervalos).toLocaleString('pt-BR')} Km`
+    const mediaintervalorFormatada = `${Math.round(mediaIntervalos).toLocaleString('pt-BR')} km`
 
 
 

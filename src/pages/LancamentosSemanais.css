@@ -1,4 +1,3 @@
-
 /* ==========================================
    PÁGINA DE LANÇAMENTOS SEMANAIS
 ========================================== */
@@ -10,18 +9,19 @@
     background: #f1f5f9;
 }
 
-.pagina-lancamentos > h1 {
+.pagina-lancamentos>h1 {
     font-size: 28px;
     font-weight: 700;
     color: #172338;
     margin-bottom: 6px;
 }
 
-.pagina-lancamentos > p {
+.pagina-lancamentos>p {
     color: #64748b;
     font-size: 14px;
     margin-bottom: 24px;
 }
+
 
 /* ==========================================
    CARDS DOS APLICATIVOS
@@ -33,9 +33,10 @@
     gap: 20px;
 }
 
-.cards-aplicativos > * {
+.cards-aplicativos>* {
     min-width: 0;
 }
+
 
 /* ==========================================
    RESUMO SEMANAL + FORMULÁRIO
@@ -49,9 +50,10 @@
     align-items: stretch;
 }
 
-.lancamentos-linha-principal > * {
+.lancamentos-linha-principal>* {
     min-width: 0;
 }
+
 
 /* ==========================================
    GRÁFICOS + TABELA
@@ -65,9 +67,10 @@
     align-items: start;
 }
 
-.lancamentos-linha-dados > * {
+.lancamentos-linha-dados>* {
     min-width: 0;
 }
+
 
 /* GRÁFICOS EMPILHADOS À ESQUERDA */
 
@@ -78,6 +81,7 @@
     min-width: 0;
 }
 
+
 /* ==========================================
    RESPONSIVIDADE
 ========================================== */
@@ -86,7 +90,6 @@
     .cards-aplicativos {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-
     .lancamentos-linha-principal,
     .lancamentos-linha-dados {
         grid-template-columns: 1fr;
@@ -97,22 +100,18 @@
     .pagina-lancamentos {
         padding: 16px;
     }
-
-    .pagina-lancamentos > h1 {
+    .pagina-lancamentos>h1 {
         font-size: 23px;
     }
-
     .cards-aplicativos {
         grid-template-columns: 1fr;
         gap: 14px;
     }
-
     .lancamentos-linha-principal,
     .lancamentos-linha-dados {
         gap: 16px;
         margin-top: 16px;
     }
-
     .lancamentos-area-graficos {
         gap: 16px;
     }

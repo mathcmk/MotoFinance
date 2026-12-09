@@ -1,0 +1,18 @@
+.grafico-gasto-manutencao {
+    background-color: white;
+    padding: 20px;
+    margin-top: 25px;
+    border-radius: 15px;
+    border: solid 1px #e5e7eb;
+}
+
+.cabecalho-grafico-gastos {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.area-grafico {
+    width: 100%;
+    height: 250px;
+}

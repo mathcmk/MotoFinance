@@ -10,6 +10,7 @@ import CardUltimaManutencao from "../components/manutencao/CardUltimaManutencao"
 import FormularioManutencao from "../components/manutencao/FormularioManutencao"
 import HistoricoManutencao from "../components/manutencao/HistoricoManutencao"
 import ResumoManutencao from "../components/manutencao/ResumoManutencao"
+import GraficoGastoManutencao from "../components/manutencao/GraficoGastoManutencao"
 
 
 function Manutencoes() {
@@ -137,7 +138,14 @@ function Manutencoes() {
                 <ResumoManutencao
                     manutencoes={manutencoes}
                 />
+            </div>
 
+            <div className="grafios-resumo">
+                <div className="graficos">
+                    <GraficoGastoManutencao
+                        manutencoes={manutencoes}
+                    />
+                </div>
             </div>
 
 
