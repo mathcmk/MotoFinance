@@ -6,6 +6,26 @@ body {
     padding: 24px;
 }
 
+.manutencoes-page::after {
+    content: '';
+    width: 35px;
+    height: 35px;
+    background: radial-gradient(circle at bottom left, transparent 35px, #172338 35px);
+    position: fixed;
+    top: 0;
+    right: 0;
+}
+
+.manutencoes-page::before {
+    content: '';
+    width: 35px;
+    height: 35px;
+    background: radial-gradient(circle at top left, transparent 35px, #172338 35px);
+    position: fixed;
+    bottom: 0;
+    right: 0;
+}
+
 .manutencoes-page header {
     margin-bottom: 24px;
 }

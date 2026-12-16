@@ -13,43 +13,12 @@ import {
 
 import './GraficoGastoManutencao.css'
 
+import { agruparGastosManutencao } from '../../utils/agruparGastosManutencao'
+
 function GraficoGastoManutencao({ manutencoes }) {
 
-    const mesesDoAno = [
-        'Jan', 'Fev', 'Mar', 'Abr', 'Maio', 'Jun',
-        'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'
-    ]
-
-    const gastosPorMes = manutencoes.reduce(
-        (acumulador, atual) => {
-            const mesAno = atual.data.slice(0, 7)
-
-            const valorAnterior = acumulador[mesAno] ?? 0
-
-            acumulador[mesAno] = valorAnterior + atual.valor_centavos
-
-            return acumulador
-        },
-        {}
-    )
-
-    const entradas = Object.entries(gastosPorMes)
-    const dadosGrafico = entradas.map(([mesAno, totalCentavos]) => {
-        const mes = mesAno
-        const mesAnoSeparado = mesAno.split('-')
-        const dataFormatada = `${mesesDoAno[mesAnoSeparado[1] - 1]}/${mesAnoSeparado[0].slice(-2)}`
-        const totalCentavosConvertido = totalCentavos / 100
-
-        return {
-            mes,
-            data: dataFormatada,
-            valor: totalCentavosConvertido
-        }
-    })
-        .sort((a, b) => a.mes.localeCompare(b.mes))
-
-
-
+    const dadosGrafico = agruparGastosManutencao(manutencoes)
+    
 
     return (
         <section className='grafico-gasto-manutencao'>

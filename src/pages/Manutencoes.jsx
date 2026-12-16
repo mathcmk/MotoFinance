@@ -11,6 +11,7 @@ import FormularioManutencao from "../components/manutencao/FormularioManutencao"
 import HistoricoManutencao from "../components/manutencao/HistoricoManutencao"
 import ResumoManutencao from "../components/manutencao/ResumoManutencao"
 import GraficoGastoManutencao from "../components/manutencao/GraficoGastoManutencao"
+import GraficoEvolucaoCustos from "../components/manutencao/GraficoEvolucaoCustos"
 
 
 function Manutencoes() {
@@ -145,6 +146,8 @@ function Manutencoes() {
                     <GraficoGastoManutencao
                         manutencoes={manutencoes}
                     />
+
+                    <GraficoEvolucaoCustos />
                 </div>
             </div>
 
