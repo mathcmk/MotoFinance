@@ -2,12 +2,22 @@ import { TrendingUp } from 'lucide-react'
 import {
     ResponsiveContainer,
     LineChart,
-    Line
+    Line,
+    XAxis,
+    YAxis,
+    CartesianGrid
 } from 'recharts'
 
 import './GraficoEvolucaoCustos.css'
 
-function GraficoEvolucaoCustos() {
+import { agruparGastosManutencao } from '../../utils/agruparGastosManutencao'
+
+function GraficoEvolucaoCustos({ manutencoes }) {
+
+    const dadosGrafico = agruparGastosManutencao(manutencoes)
+
+    console.log('Dados grafico do novo grafico: ', dadosGrafico)
+
     return (
         <section className="grafico-evolucao-custos">
 
@@ -24,8 +34,26 @@ function GraficoEvolucaoCustos() {
                     width='100%'
                     heigth='100%'
                 >
-                    <LineChart>
+                    <LineChart data={dadosGrafico}>
+                        <Line
+                            type='monotone'
+                            dataKey='valor'
+                            stroke='#fb923c'
+                            strokeWidth={2}
+                            dot={true}
+                        />
 
+                        <XAxis dataKey='data' />
+                        <YAxis
+                            tickFormatter={(valor) => valor.toLocaleString('pt-BR', {
+                                style: 'currency', currency: 'BRL'
+                            })}
+                            width={80}
+                        />
+                        <CartesianGrid 
+                            strokeDasharray='3 3'
+                            vertical={false}
+                        />
                     </LineChart>
                 </ResponsiveContainer>
             </div>

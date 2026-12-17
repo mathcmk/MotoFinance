@@ -147,7 +147,9 @@ function Manutencoes() {
                         manutencoes={manutencoes}
                     />
 
-                    <GraficoEvolucaoCustos />
+                    <GraficoEvolucaoCustos
+                        manutencoes={manutencoes}
+                    />
                 </div>
             </div>
 
