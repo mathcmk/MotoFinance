@@ -5,7 +5,8 @@ import {
     Line,
     XAxis,
     YAxis,
-    CartesianGrid
+    CartesianGrid,
+    Tooltip
 } from 'recharts'
 
 import './GraficoEvolucaoCustos.css'
@@ -54,6 +55,22 @@ function GraficoEvolucaoCustos({ manutencoes }) {
                             strokeDasharray='3 3'
                             vertical={false}
                         />
+
+                        <Tooltip 
+                            formatter={(valor) => Number(valor).toLocaleString('pt-BR', {
+                                style: 'currency',
+                                currency: 'BRL'
+                            })}
+                            cursor={false}
+                            contentStyle={{
+                                backgroundColor: '#fff',
+                                borderRadius: '10px'
+                            }}
+                            itemStyle={{
+                                color: '#000',
+                                fontWeight: '700'
+                            }}
+                            />
                     </LineChart>
                 </ResponsiveContainer>
             </div>
