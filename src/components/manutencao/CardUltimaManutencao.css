@@ -41,3 +41,11 @@
 .data {
     color: #64748b;
 }
+
+.card-ultima-manutencao, .valores-card { min-width: 0; }
+.valores-card h2 { overflow-wrap: anywhere; font-size: clamp(18px, 2vw, 24px); }
+@media (max-width: 600px) {
+    .card-ultima-manutencao { padding: 18px; }
+    .icone-card-laranja { padding: 10px; }
+    .valores-card h2 { font-size: 20px; }
+}

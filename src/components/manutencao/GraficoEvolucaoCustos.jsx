@@ -17,7 +17,7 @@ function GraficoEvolucaoCustos({ manutencoes }) {
 
     const dadosGrafico = agruparGastosManutencao(manutencoes)
 
-    console.log('Dados grafico do novo grafico: ', dadosGrafico)
+    
 
     return (
         <section className="grafico-evolucao-custos">
@@ -33,7 +33,7 @@ function GraficoEvolucaoCustos({ manutencoes }) {
             <div className='area-grafico-evolucao'>
                 <ResponsiveContainer
                     width='100%'
-                    heigth='100%'
+                    height='100%'
                 >
                     <LineChart data={dadosGrafico}>
                         <Line
@@ -41,7 +41,15 @@ function GraficoEvolucaoCustos({ manutencoes }) {
                             dataKey='valor'
                             stroke='#fb923c'
                             strokeWidth={2}
-                            dot={true}
+                            dot={{
+                                r: 6,
+                                fill:'#fff',
+                                stroke: '#fb923c',
+                                strokeWidth: 2
+                            }}
+                            activeDot={{
+                                r: 8
+                            }}
                         />
 
                         <XAxis dataKey='data' />

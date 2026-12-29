@@ -81,8 +81,13 @@ function GraficoGastoManutencao({ manutencoes }) {
                                 borderRadius: '10px',
                                 padding: '10px'
                             }}
-
+                            itemStyle={{
+                                color: 'black',
+                                fontWeight: '700'
+                            }}
                         />
+
+                        
                     </BarChart>
                 </ResponsiveContainer>
             </div>

@@ -1,5 +1,5 @@
 import { BadgePlusIcon } from 'lucide-react'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 
 import './FormularioManutencao.css'
 import { cadastrarManutencao } from '../../api/manutencoesApi'
@@ -17,6 +17,18 @@ function FormularioManutencao({ aoCadastrar }) {
     const [salvando, setSalvando] = useState(false)
 
 
+    useEffect(() => {
+        if (!mensagemSucesso && !mensagemErro) return
+
+        const temporizador = setTimeout(() => {
+            setMensagemSucesso('')
+            setMensagemErro('')
+        }, 6000)
+
+        return () => clearTimeout(temporizador)
+    }),[mensagemSucesso, mensagemErro]
+
+
 
     async function enviarFormularioManutenção(evento) {
         evento.preventDefault()
@@ -29,12 +41,12 @@ function FormularioManutencao({ aoCadastrar }) {
 
         const valorCentavosConvertido = Math.round(valorReais * 100)
 
-        if(!Number.isInteger(quilometragemConvertida) || quilometragemConvertida < 0) {
+        if (!Number.isInteger(quilometragemConvertida) || quilometragemConvertida < 0) {
             setMensagemErro('❌ Valor de quilometragem inválido.')
             return
         }
 
-        if(!Number.isSafeInteger(valorCentavosConvertido) || valorCentavosConvertido <= 0) {
+        if (!Number.isSafeInteger(valorCentavosConvertido) || valorCentavosConvertido <= 0) {
             setMensagemErro('❌ Valor de gasto inválido.')
             return
         }
@@ -52,7 +64,7 @@ function FormularioManutencao({ aoCadastrar }) {
             setSalvando(true)
 
             await cadastrarManutencao(novaManutencao)
-            
+
             setMensagemSucesso('✅ Manutenção cadastrada com sucesso!')
 
             setServico('')
@@ -61,9 +73,9 @@ function FormularioManutencao({ aoCadastrar }) {
             setQuilometragem('')
             setObservacoes('')
 
-            try{
+            try {
                 await aoCadastrar()
-            }catch(erro) {
+            } catch (erro) {
                 console.error(erro)
                 setMensagemErro(`Manutenção salva, mas não foi possivel atualizar os indicadores.`)
             }

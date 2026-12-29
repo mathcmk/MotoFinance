@@ -91,3 +91,28 @@ nav button:hover {
     border-left: 4px solid #598fc6;
     font-weight: 600;
 }
+
+/* Sidebar e area principal em telas menores. */
+@media (max-width: 1000px) {
+    aside.sidebar { width: 190px; padding: 18px 12px; }
+    .conteudo { padding: 16px; }
+    .sidebar::before, .sidebar::after { display: none; }
+}
+@media (max-width: 700px) {
+    .app { flex-direction: column; min-height: 100dvh; }
+    aside.sidebar {
+        width: 100%; height: auto; position: relative; top: auto;
+        padding: 14px 12px 10px; overflow: visible;
+    }
+    aside.sidebar h2 { font-size: 19px; margin-bottom: 12px; }
+    .sidebar nav {
+        display: flex; flex-direction: row; gap: 8px;
+        overflow-x: auto; max-width: 100%; padding-bottom: 5px;
+        -webkit-overflow-scrolling: touch;
+    }
+    .sidebar nav button {
+        flex: 0 0 auto; white-space: nowrap;
+        padding: 9px 12px; font-size: 13px;
+    }
+    .conteudo { width: 100%; min-width: 0; padding: 0; }
+}

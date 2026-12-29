@@ -8,10 +8,11 @@ import './Manutencoes.css'
 import CardIndicador from "../components/manutencao/CardsIndicador"
 import CardUltimaManutencao from "../components/manutencao/CardUltimaManutencao"
 import FormularioManutencao from "../components/manutencao/FormularioManutencao"
-import HistoricoManutencao from "../components/manutencao/HistoricoManutencao"
+import HistoricoManutencao from "../components/manutencao/HistoricoManutencoes"
 import ResumoManutencao from "../components/manutencao/ResumoManutencao"
 import GraficoGastoManutencao from "../components/manutencao/GraficoGastoManutencao"
 import GraficoEvolucaoCustos from "../components/manutencao/GraficoEvolucaoCustos"
+
 
 
 function Manutencoes() {
@@ -141,8 +142,8 @@ function Manutencoes() {
                 />
             </div>
 
-            <div className="grafios-resumo">
-                <div className="graficos">
+            <div className="graficos-resumo">
+                <div className="coluna-graficos">
                     <GraficoGastoManutencao
                         manutencoes={manutencoes}
                     />
@@ -151,9 +152,9 @@ function Manutencoes() {
                         manutencoes={manutencoes}
                     />
                 </div>
+
+                <HistoricoManutencao manutencoes={manutencoes} />
             </div>
-
-
         </main>
     )
 

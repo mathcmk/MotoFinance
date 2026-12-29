@@ -14,5 +14,24 @@
 
 .area-grafico {
     width: 100%;
-    height: 250px;
+    flex: 1 1 auto;
+    min-height: 0;
+    height: auto;
+}
+
+.grafico-gasto-manutencao {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+.cabecalho-grafico-gastos { flex-shrink: 0; }
+.cabecalho-grafico-gastos h2 { font-size: clamp(16px, 2vw, 22px); }
+.cabecalho-grafico-gastos > svg { flex-shrink: 0; }
+@media (max-width: 600px) {
+    .grafico-gasto-manutencao { padding: 14px 10px; }
+    .cabecalho-grafico-gastos { gap: 8px; }
+    .cabecalho-grafico-gastos h2 { font-size: 17px; }
+    .cabecalho-grafico-gastos > svg { width: 24px; height: 24px; }
+    .area-grafico { height: 220px; flex: none; }
 }

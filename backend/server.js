@@ -50,7 +50,8 @@ app.get('/api/lancamentos', (req, res) => {
                 data,
                 aplicativo,
                 valor_centavos,
-                criado_em
+                criado_em,
+                observacoes
 
                 FROM lancamentos
                 ORDER BY data DESC, id DESC
@@ -69,8 +70,8 @@ app.get('/api/lancamentos', (req, res) => {
 
 app.get('/api/manutencoes', (req, res) => {
 
-    try {
-        const manutencoes = db.prepare(`
+        try {
+            const manutencoes = db.prepare(`
         SELECT 
             id,
             data,
@@ -84,17 +85,17 @@ app.get('/api/manutencoes', (req, res) => {
             ORDER BY data DESC, id DESC
         `).all()
 
-        return res.json(manutencoes)
-    } catch (erro) {
+            return res.json(manutencoes)
+        } catch (erro) {
 
-        console.error('Erro ao consultar manutenções: ', erro)
+            console.error('Erro ao consultar manutenções: ', erro)
 
-        return res.status(500).json({
-            erro: 'não foi possivel consultar as manutenções.'
-        })
-    }
-})
-//-------------------------------------------------------------------------------
+            return res.status(500).json({
+                erro: 'não foi possivel consultar as manutenções.'
+            })
+        }
+    })
+    //-------------------------------------------------------------------------------
 
 
 
@@ -124,8 +125,8 @@ app.post('/api/lancamentos', (req, res) => {
         /^\d{4}-\d{2}-\d{2}$/.test(data) &&
         !Number.isNaN(Date.parse(`${data}T00:00:00Z`)) &&
         new Date(`${data}T00:00:00Z`)
-            .toISOString()
-            .slice(0, 10) === data
+        .toISOString()
+        .slice(0, 10) === data
 
     // 4. Valida o aplicativo
     const aplicativosPermitidos = [
@@ -153,8 +154,7 @@ app.post('/api/lancamentos', (req, res) => {
             observacoes.length <= 500
         )
 
-    if (
-        !dataValida ||
+    if (!dataValida ||
         !aplicativoValido ||
         !observacoesValidas ||
         !valorValido
@@ -210,79 +210,79 @@ app.post('/api/lancamentos', (req, res) => {
 })
 
 app.post('/api/manutencoes', (req, res) => {
-    // 1. Verifica se recebemos um objeto JSON
+        // 1. Verifica se recebemos um objeto JSON
 
-    if (!req.body || typeof req.body !== 'object' || Array.isArray(req.body)) {
-        return res.status(400).json({
-            erro: 'Envie os dados de manutenções em JSON.'
-        })
-    }
+        if (!req.body || typeof req.body !== 'object' || Array.isArray(req.body)) {
+            return res.status(400).json({
+                erro: 'Envie os dados de manutenções em JSON.'
+            })
+        }
 
-    const {
-        data,
-        servico,
-        valor_centavos,
-        quilometragem,
-        observacoes
-    } = req.body
-
-
-    // Validando o valor de servico
-    if (typeof servico !== 'string' || servico.trim() === '') {
-        return res.status(400).json({
-            erro: 'Informe o serviço realizado.'
-        })
-    }
-
-    //Validando o valor de valor_centavos
-    if (!Number.isInteger(valor_centavos) || valor_centavos <= 0) {
-        return res.status(400).json({
-            erro: 'Informe um valor válido.'
-        })
-    }
-
-    //validando a quilometragem
-    if (!Number.isInteger(quilometragem) || quilometragem < 0) {
-        return res.status(400).json({
-            erro: 'Informe uma quilometragem valida, maior ou igual a zero.'
-        })
-    }
-
-    //Validando a data
-    const formatoData = /^\d{4}-\d{2}-\d{2}$/
-
-    if (typeof data !== 'string' || !formatoData.test(data)) {
-        return res.status(400).json({
-            erro: 'Informe uma data com formato válido, YYYY-MM-DD'
-        })
-    }
+        const {
+            data,
+            servico,
+            valor_centavos,
+            quilometragem,
+            observacoes
+        } = req.body
 
 
+        // Validando o valor de servico
+        if (typeof servico !== 'string' || servico.trim() === '') {
+            return res.status(400).json({
+                erro: 'Informe o serviço realizado.'
+            })
+        }
 
-    const [ano, mes, dia] = data.split('-').map(Number)
-    const dataTeste = new Date(ano, mes - 1, dia)
+        //Validando o valor de valor_centavos
+        if (!Number.isInteger(valor_centavos) || valor_centavos <= 0) {
+            return res.status(400).json({
+                erro: 'Informe um valor válido.'
+            })
+        }
 
-    if (dataTeste.getFullYear() !== ano ||
-        dataTeste.getMonth() !== mes - 1 ||
-        dataTeste.getDate() !== dia
-    ) {
-        return res.status(400).json({
-            erro: 'Data inválida'
-        })
-    }
+        //validando a quilometragem
+        if (!Number.isInteger(quilometragem) || quilometragem < 0) {
+            return res.status(400).json({
+                erro: 'Informe uma quilometragem valida, maior ou igual a zero.'
+            })
+        }
 
-    //Validação da observacoes
-    if (observacoes != null && typeof observacoes !== 'string') {
-        return res.status(400).json({
-            erro: 'Informe uma observação válida.'
-        })
-    }
+        //Validando a data
+        const formatoData = /^\d{4}-\d{2}-\d{2}$/
 
-    const observacoesValidada = observacoes ?? null
+        if (typeof data !== 'string' || !formatoData.test(data)) {
+            return res.status(400).json({
+                erro: 'Informe uma data com formato válido, YYYY-MM-DD'
+            })
+        }
 
 
-    try {
-        const comando = db.prepare(`
+
+        const [ano, mes, dia] = data.split('-').map(Number)
+        const dataTeste = new Date(ano, mes - 1, dia)
+
+        if (dataTeste.getFullYear() !== ano ||
+            dataTeste.getMonth() !== mes - 1 ||
+            dataTeste.getDate() !== dia
+        ) {
+            return res.status(400).json({
+                erro: 'Data inválida'
+            })
+        }
+
+        //Validação da observacoes
+        if (observacoes != null && typeof observacoes !== 'string') {
+            return res.status(400).json({
+                erro: 'Informe uma observação válida.'
+            })
+        }
+
+        const observacoesValidada = observacoes ?? null
+
+
+        try {
+            const comando = db.prepare(`
             INSERT INTO manutencoes (
                 data,
                 servico,
@@ -292,29 +292,29 @@ app.post('/api/manutencoes', (req, res) => {
             )VALUES(?,?,?,?,?)
         `)
 
-        const resultado =
-            comando.run(
-                data,
-                servico,
-                valor_centavos,
-                quilometragem,
-                observacoesValidada
-            )
+            const resultado =
+                comando.run(
+                    data,
+                    servico,
+                    valor_centavos,
+                    quilometragem,
+                    observacoesValidada
+                )
 
-        return res.status(201).json({
-            mensagem: `Manutenção resgistrada com sucesso!`,
-            id: Number(resultado.lastInsertRowid)
-        })
+            return res.status(201).json({
+                mensagem: `Manutenção resgistrada com sucesso!`,
+                id: Number(resultado.lastInsertRowid)
+            })
 
-    } catch (erro) {
-        console.error('Erro ao registrar manutenção: ', erro)
-        return res.status(500).json({
-            erro: 'Erro ao registrar manutenção'
-        })
-    }
+        } catch (erro) {
+            console.error('Erro ao registrar manutenção: ', erro)
+            return res.status(500).json({
+                erro: 'Erro ao registrar manutenção'
+            })
+        }
 
-})
-//-------------------------------------------------------------------------------
+    })
+    //-------------------------------------------------------------------------------
 
 
 
@@ -378,104 +378,103 @@ app.put('/api/configuracoes', (req, res) => {
 
 app.put('/api/lancamentos/:id', (req, res) => {
 
-    const id = Number(req.params.id)
+        const id = Number(req.params.id)
 
-    if (!Number.isSafeInteger(id) || id <= 0) {
-        return res.status(400).json({
-            erro: 'Id do lançamento inválido.'
-        })
-    }
+        if (!Number.isSafeInteger(id) || id <= 0) {
+            return res.status(400).json({
+                erro: 'Id do lançamento inválido.'
+            })
+        }
 
-    const { data, aplicativo, valor_centavos, observacoes } = req.body
+        const { data, aplicativo, valor_centavos, observacoes } = req.body
 
-    if (!Number.isSafeInteger(valor_centavos) || valor_centavos <= 0) {
-        return res.status(400).json({
-            erro: 'Insira um valor válido'
-        })
-    }
-
-
-    // Validação dos aplicativos
-    const aplicativosValidos = [
-        'ifood',
-        'lalamove',
-        'mercadolivre',
-        '99food'
-    ]
-
-    if (!aplicativosValidos.includes(aplicativo)) {
-        return res.status(400).json({
-            erro: 'Inserir um aplicativo válido.'
-        })
-    }
+        if (!Number.isSafeInteger(valor_centavos) || valor_centavos <= 0) {
+            return res.status(400).json({
+                erro: 'Insira um valor válido'
+            })
+        }
 
 
-    const dataConvertida = Date.parse(`${data}T00:00:00Z`)
+        // Validação dos aplicativos
+        const aplicativosValidos = [
+            'ifood',
+            'lalamove',
+            'mercadolivre',
+            '99food'
+        ]
 
-    const dataValida =
-        typeof data === 'string' &&
-        /^\d{4}-\d{2}-\d{2}$/.test(data) &&
-        !Number.isNaN(dataConvertida) &&
-        new Date(dataConvertida)
+        if (!aplicativosValidos.includes(aplicativo)) {
+            return res.status(400).json({
+                erro: 'Inserir um aplicativo válido.'
+            })
+        }
+
+
+        const dataConvertida = Date.parse(`${data}T00:00:00Z`)
+
+        const dataValida =
+            typeof data === 'string' &&
+            /^\d{4}-\d{2}-\d{2}$/.test(data) &&
+            !Number.isNaN(dataConvertida) &&
+            new Date(dataConvertida)
             .toISOString()
             .slice(0, 10) === data
 
-    if (!dataValida) {
-        return res.status(400).json({
-            erro: 'A data enviada é inválida.'
-        })
-    }
+        if (!dataValida) {
+            return res.status(400).json({
+                erro: 'A data enviada é inválida.'
+            })
+        }
 
-    if (observacoes != null &&
-        (typeof observacoes !== 'string' ||
-            observacoes.length > 500)
-    ) {
-        return res.status(400).json({
-            erro: 'Valor de observações inválidos'
-        })
-    }
+        if (observacoes != null &&
+            (typeof observacoes !== 'string' ||
+                observacoes.length > 500)
+        ) {
+            return res.status(400).json({
+                erro: 'Valor de observações inválidos'
+            })
+        }
 
-    try {
-        const comando = db.prepare(`
+        try {
+            const comando = db.prepare(`
         UPDATE lancamentos
         SET data = ?,
             aplicativo = ?,
             valor_centavos = ?,
             observacoes = ?
-        WHERE id = ?`
-        )
+        WHERE id = ?`)
 
-        const resultado = comando.run(
-            data,
-            aplicativo,
-            valor_centavos,
-            observacoes ?? null,
-            id
-        )
+            const resultado = comando.run(
+                data,
+                aplicativo,
+                valor_centavos,
+                observacoes ?? null,
+                id
+            )
 
-        if (resultado.changes === 0) {
-            return res.status(404).json({
-                erro: 'Lançamento não encontrado.'
+            if (resultado.changes === 0) {
+                return res.status(404).json({
+                    erro: 'Lançamento não encontrado.'
+                })
+            }
+
+            return res.status(200).json({
+                mensagem: `Lançamento ${id} alterado com sucesso.`
             })
+
+        } catch (erro) {
+            console.error('Erro ao fazer alteração no lancamento: ', erro)
+
+            res.status(500).json({
+                erro: 'Ocorreu um erro ao fazer alteração.'
+            })
+
         }
 
-        return res.status(200).json({
-            mensagem: `Lançamento ${id} alterado com sucesso.`
-        })
-
-    } catch (erro) {
-        console.error('Erro ao fazer alteração no lancamento: ', erro)
-
-        res.status(500).json({
-            erro: 'Ocorreu um erro ao fazer alteração.'
-        })
-
-    }
 
 
-
-})
-//-------------------------------------------------------------------------------
+    })
+    //-------------------------------------------------------------------------------
 
 app.put('/api/manutencoes/:id', (req, res) => {
 
@@ -688,4 +687,3 @@ app.delete('/api/manutencoes/:id', (req, res) => {
 app.listen(PORT, '127.0.0.1', () => {
     console.log(`Servidor rodando em http://localhost:${PORT}/api/status`)
 })
-

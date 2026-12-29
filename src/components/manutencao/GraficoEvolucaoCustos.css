@@ -14,5 +14,31 @@
 
 .area-grafico-evolucao {
     width: 100%;
-    height: 250px;
+    flex: 1 1 auto;
+    min-height: 0;
+    height: auto;
+}
+
+@media(max-width: 600px) {
+    .area-grafico-evolucao {
+        height: 220px;
+        flex: none;
+    }
+}
+
+.grafico-evolucao-custos {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+.cabecalho-evolucao-custos { flex-shrink: 0; }
+.cabecalho-evolucao-custos h2 { font-size: clamp(16px, 2vw, 22px); }
+.cabecalho-evolucao-custos > svg { flex-shrink: 0; }
+@media (max-width: 600px) {
+    .grafico-evolucao-custos { padding: 14px 10px; }
+    .cabecalho-evolucao-custos { gap: 8px; }
+    .cabecalho-evolucao-custos h2 { font-size: 17px; }
+    .cabecalho-evolucao-custos > svg { width: 24px; height: 24px; }
+    .area-grafico-evolucao { height: 220px; }
 }

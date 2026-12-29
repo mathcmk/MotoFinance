@@ -113,3 +113,16 @@
     border-radius: 20px;
     background-color: #CCFFCC;
 }
+
+.formulario-manutencao { min-width: 0; }
+.campos-formulario-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.campos-formulario-grid > * { min-width: 0; }
+.formulario-campo-observacoes textarea { width: 100%; min-width: 0; max-width: 100%; }
+@media (max-width: 600px) {
+    .formulario-manutencao { padding: 16px; }
+    .titulo-formulario h2 { font-size: 21px; }
+    .campos-formulario-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .formulario-campo-manutencao { padding: 0; }
+    .formulario-campo-manutencao label, .formulario-campo-observacoes label { font-size: 13px; }
+    .formulario-campo-observacoes { margin-top: 12px; }
+}

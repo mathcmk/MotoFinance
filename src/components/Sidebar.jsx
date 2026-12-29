@@ -1,48 +1,53 @@
-import Manutencoes from "../pages/manutencoes"
+import Manutencoes from "../pages/manutencoes";
 
 function Sidebar({ paginaAtiva, setPaginaAtiva }) {
+  return (
+    <aside className="sidebar">
+      <h2>🏍️ Finanças</h2>
 
-    return (
-        <aside className="sidebar">
+      <nav>
+        <button
+          type="button"
+          className={paginaAtiva === "dashboard" ? "ativo" : ""}
+          onClick={() => setPaginaAtiva("dashboard")}
+        >
+          Dashboard
+        </button>
 
-            <h2>🏍️ Finanças</h2>
+        <button
+          type="button"
+          className={paginaAtiva === "lancamentos" ? "ativo" : ""}
+          onClick={() => setPaginaAtiva("lancamentos")}
+        >
+          Lançamentos Semanais
+        </button>
 
-            <nav>
-                <button
-                    type="button"
-                    className={paginaAtiva === 'dashboard' ? 'ativo' : ''}
-                    onClick={() => setPaginaAtiva('dashboard')}
-                >
-                    Dashboard
-                </button>
+        <button
+          type="button"
+          className={paginaAtiva === "abastecimentos" ? "ativo" : ""}
+          onClick={() => setPaginaAtiva("abastecimentos")}
+        >
+          Abastecimentos
+        </button>
 
+        <button
+          type="button"
+          className={paginaAtiva === "manutencoes" ? "ativo" : ""}
+          onClick={() => setPaginaAtiva("manutencoes")}
+        >
+          Manutenções
+        </button>
 
-                <button
-                    type="button"
-                    className={paginaAtiva === 'lancamentos' ? 'ativo' : ''}
-                    onClick={() => setPaginaAtiva('lancamentos')}
-                >
-                    Lançamentos Semanais
-                </button>
-
-                <button type="button"
-                    className={paginaAtiva === 'manutencoes' ? 'ativo' : ''}
-                    onClick={() => setPaginaAtiva('manutencoes')}
-                >
-                    Manutenções
-                </button>
-
-                <button
-                    type="button"
-                    className={paginaAtiva === 'configuracoes' ? 'ativo' : ''}
-                    onClick={() => setPaginaAtiva('configuracoes')}
-                >
-                    Configurações
-                </button>
-            </nav>
-
-        </aside >
-    )
+        <button
+          type="button"
+          className={paginaAtiva === "configuracoes" ? "ativo" : ""}
+          onClick={() => setPaginaAtiva("configuracoes")}
+        >
+          Configurações
+        </button>
+      </nav>
+    </aside>
+  );
 }
 
-export default Sidebar
+export default Sidebar;

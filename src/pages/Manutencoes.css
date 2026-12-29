@@ -1,16 +1,24 @@
+/* ========================================
+   CONFIGURAÇÕES GERAIS
+======================================== */
+
 body {
     background-color: #e5e7eb;
 }
 
 .manutencoes-page {
     padding: 24px;
+    min-width: 0;
 }
+
+
+/* DETALHES DECORATIVOS */
 
 .manutencoes-page::after {
     content: '';
     width: 35px;
     height: 35px;
-    background: radial-gradient(circle at bottom left, transparent 35px, #172338 35px);
+    background: radial-gradient( circle at bottom left, transparent 35px, #172338 35px);
     position: fixed;
     top: 0;
     right: 0;
@@ -20,31 +28,242 @@ body {
     content: '';
     width: 35px;
     height: 35px;
-    background: radial-gradient(circle at top left, transparent 35px, #172338 35px);
+    background: radial-gradient( circle at top left, transparent 35px, #172338 35px);
     position: fixed;
     bottom: 0;
     right: 0;
 }
 
-.manutencoes-page header {
+
+/* ========================================
+   CABEÇALHO
+======================================== */
+
+.manutencoes-page>header {
     margin-bottom: 24px;
 }
 
-.manutencoes-page h2 {
+.manutencoes-page>header h2 {
     font-size: 34px;
     font-weight: 700;
     color: #18253F;
 }
 
+
+/* ========================================
+   CARDS INDICADORES
+======================================== */
+
 .cards-indicadores {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 16px;
 }
 
+.cards-indicadores>* {
+    min-width: 0;
+}
+
+
+/* ========================================
+   FORMULÁRIO E RESUMO
+======================================== */
+
 .form-resumo {
     display: grid;
-    grid-template-columns: 3fr 2fr;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
     align-items: stretch;
     gap: 16px;
+}
+
+.form-resumo>* {
+    min-width: 0;
+    margin-top: 25px;
+}
+
+
+/* ========================================
+   GRÁFICOS E HISTÓRICO
+======================================== */
+
+.graficos-resumo {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 20px;
+    /* Altura total dos dois gráficos + gap */
+    height: 600px;
+    min-width: 0;
+    align-items: stretch;
+}
+
+
+/* COLUNA DOS GRÁFICOS */
+
+.coluna-graficos {
+    display: grid;
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    min-width: 0;
+    min-height: 0;
+}
+
+
+/* CADA GRÁFICO */
+
+.coluna-graficos>* {
+    min-width: 0;
+    min-height: 0;
+    margin: 0;
+    box-sizing: border-box;
+    height: 100%;
+}
+
+
+/* HISTÓRICO */
+
+.graficos-resumo>.historico-manutencoes {
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+    box-sizing: border-box;
+}
+
+
+/* ========================================
+   RESPONSIVIDADE
+======================================== */
+
+
+/* TABLET */
+
+@media (max-width: 1200px) {
+    .cards-indicadores {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .form-resumo {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .form-resumo>* {
+        margin-top: 16px;
+    }
+}
+
+
+/* TABLET ESTREITO */
+
+@media (max-width: 1000px) {
+    .graficos-resumo {
+        grid-template-columns: minmax(0, 1fr);
+        height: auto;
+    }
+    .coluna-graficos {
+        grid-template-rows: repeat(2, minmax(290px, auto));
+    }
+    .coluna-graficos>* {
+        height: auto;
+    }
+    .graficos-resumo>.historico-manutencoes {
+        height: 450px;
+    }
+}
+
+
+/* CELULAR */
+
+@media (max-width: 600px) {
+    .manutencoes-page {
+        padding: 12px;
+    }
+    .manutencoes-page>header {
+        margin-bottom: 18px;
+    }
+    .manutencoes-page>header h2 {
+        font-size: clamp(24px, 7vw, 30px);
+    }
+    .manutencoes-page>header p {
+        font-size: 13px;
+        line-height: 1.5;
+    }
+    .cards-indicadores,
+    .form-resumo,
+    .graficos-resumo,
+    .coluna-graficos {
+        gap: 12px;
+    }
+    .cards-indicadores {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .form-resumo>* {
+        margin-top: 12px;
+    }
+    .graficos-resumo {
+        margin-top: 12px;
+    }
+    .coluna-graficos {
+        grid-template-rows: repeat(2, minmax(290px, auto));
+    }
+    .graficos-resumo>.historico-manutencoes {
+        height: 400px;
+    }
+    .manutencoes-page::before,
+    .manutencoes-page::after {
+        display: none;
+    }
+}
+
+@media (min-width: 1001px) {
+    .graficos-resumo {
+        height: 600px;
+        align-items: stretch;
+    }
+    .coluna-graficos {
+        height: 100%;
+        margin: 0;
+        padding: 0;
+        align-self: stretch;
+        grid-template-rows: repeat(2, minmax(0, 1fr));
+    }
+    .coluna-graficos>*,
+    .graficos-resumo>.historico-manutencoes {
+        margin: 0;
+        box-sizing: border-box;
+    }
+    .coluna-graficos>* {
+        height: 100%;
+        min-height: 0;
+    }
+    .graficos-resumo>.historico-manutencoes {
+        height: 100%;
+        min-height: 0;
+    }
+}
+
+@media (min-width: 1001px) {
+    .graficos-resumo {
+        height: 600px;
+        align-items: stretch;
+    }
+    .coluna-graficos {
+        display: grid;
+        grid-template-rows: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        height: 100%;
+        min-height: 0;
+        margin: 0;
+        padding: 0;
+    }
+    .graficos-resumo .coluna-graficos>.grafico-gasto-manutencao,
+    .graficos-resumo .coluna-graficos>.grafico-evolucao-custos {
+        margin: 0;
+        height: 100%;
+        min-height: 0;
+        box-sizing: border-box;
+    }
+    .graficos-resumo>.historico-manutencoes {
+        margin: 0;
+        height: 100%;
+        min-height: 0;
+        box-sizing: border-box;
+    }
 }

@@ -62,3 +62,14 @@ CORES DOS ICONES
     padding: 14px;
     border-radius: 15px;
 }
+
+/* Evita que textos longos abram a coluna no celular. */
+.manutencao-card { min-width: 0; }
+.infos-card > div:last-child { min-width: 0; }
+.valor { overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+    .manutencao-card { padding: 18px; }
+    .titulo { margin-bottom: 8px; }
+    .valor { font-size: clamp(19px, 6vw, 25px); }
+    .icone-card-cor-laranja, .icone-card-cor-branco, .icone-card-cor-amarelo { padding: 10px; }
+}

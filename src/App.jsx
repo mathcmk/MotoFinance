@@ -1,93 +1,81 @@
-import { useState, useEffect } from 'react'
-import './App.css'
+import { useState, useEffect } from "react";
+import "./App.css";
 
-import Sidebar from './components/Sidebar'
-import Dashboard from './pages/Dashboard'
-import Configuracoes from './pages/Configuracoes'
-import LancamentosSemanais from './pages/LancamentosSemanais'
-import Manutencoes from './pages/manutencoes'
+import Sidebar from "./components/Sidebar";
+import Dashboard from "./pages/Dashboard";
+import Configuracoes from "./pages/Configuracoes";
+import LancamentosSemanais from "./pages/LancamentosSemanais";
+import Manutencoes from "./pages/manutencoes";
+import Abastecimentos from "./pages/Abastecimentos";
 
-import { buscarConfiguracoes } from './api/configuracoesApi'
-
-
-
+import { buscarConfiguracoes } from "./api/configuracoesApi";
 
 function App() {
-
-  const [paginaAtiva, setPaginaAtiva] = useState('dashboard')
-  const [percentualCombustivel, setPercentualCombustivel] = useState(25)
-  const [percentualManutencao, setPercentualManutencao] = useState(15)
-  const [carregando, setCarregando] = useState(true)
-  const [erroCarregamento, setErroCarregamento] = useState('')
+  const [paginaAtiva, setPaginaAtiva] = useState("dashboard");
+  const [percentualCombustivel, setPercentualCombustivel] = useState(25);
+  const [percentualManutencao, setPercentualManutencao] = useState(15);
+  const [carregando, setCarregando] = useState(true);
+  const [erroCarregamento, setErroCarregamento] = useState("");
 
   useEffect(() => {
-
-    let ativo = true
+    let ativo = true;
 
     async function carregarConfiguracoes() {
       try {
-        const dados = await buscarConfiguracoes()
+        const dados = await buscarConfiguracoes();
 
-        if (!ativo) return
+        if (!ativo) return;
 
-        setPercentualCombustivel(dados.percentual_combustivel)
-        setPercentualManutencao(dados.percentual_manutencao)
-
+        setPercentualCombustivel(dados.percentual_combustivel);
+        setPercentualManutencao(dados.percentual_manutencao);
       } catch (erro) {
-        if (!ativo) return
+        if (!ativo) return;
 
-        console.erro(erro)
-        setErroCarregamento(
-          'Não foi possivel carregar as configurações.'
-        )
+        console.erro(erro);
+        setErroCarregamento("Não foi possivel carregar as configurações.");
       } finally {
         if (ativo) {
-          setCarregando(false)
+          setCarregando(false);
         }
       }
     }
 
-    carregarConfiguracoes()
+    carregarConfiguracoes();
 
     return () => {
-      ativo = false
-    }
-  }, [])
+      ativo = false;
+    };
+  }, []);
 
   //Verificação de carregamento
   if (carregando) {
-    return <p>Carregando configurações do Moto Finance...</p>
+    return <p>Carregando configurações do Moto Finance...</p>;
   }
 
   return (
-    <div className='app'>
-      <Sidebar
-        paginaAtiva={paginaAtiva}
-        setPaginaAtiva={setPaginaAtiva}
-      />
+    <div className="app">
+      <Sidebar paginaAtiva={paginaAtiva} setPaginaAtiva={setPaginaAtiva} />
 
-      <main className='conteudo'>
-
+      <main className="conteudo">
         {erroCarregamento && (
-          <p role='alert' className='mensagem-erro'>
+          <p role="alert" className="mensagem-erro">
             {erroCarregamento} usando os percentuais padrão
           </p>
         )}
-        {paginaAtiva === 'dashboard' && (
-          < Dashboard
+        {paginaAtiva === "dashboard" && (
+          <Dashboard
             percentualCombustivel={percentualCombustivel}
             percentualManutencao={percentualManutencao}
-          />)}
-
-        {paginaAtiva === 'lancamentos' && (
-          <LancamentosSemanais />
+          />
         )}
 
-        {paginaAtiva === 'manutencoes' && (
-          <Manutencoes />
-        )}
+        {paginaAtiva === "lancamentos" && <LancamentosSemanais />}
 
-        {paginaAtiva === 'configuracoes' && (
+        {paginaAtiva === "abastecimentos" && <Abastecimentos />}
+
+        {paginaAtiva === "manutencoes" && <Manutencoes />}
+
+        {paginaAtiva === "configuracoes" && (
           <Configuracoes
             percentualCombustivel={percentualCombustivel}
             setPercentualCombustivel={setPercentualCombustivel}
@@ -95,10 +83,9 @@ function App() {
             setPercentualManutencao={setPercentualManutencao}
           />
         )}
-
       </main>
     </div>
-  )
+  );
 }
 
-export default App
+export default App;

@@ -1,0 +1,197 @@
+.cabecalho-historico-manutencoes {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    gap: 12px;
+}
+
+.titulos-cabecalho-historico-manutencoes {
+    display: flex;
+    flex-direction: column;
+    align-items: baseline;
+    gap: 5px;
+}
+
+.titulos-cabecalho-historico-manutencoes span {
+    background-color: #d3d3d3;
+    padding: 3px 15px;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+.cabecalho-historico-manutencoes h2 {
+    font-size: 35px;
+    font-weight: 800;
+    color: #18253f;
+}
+
+.icone-container {
+    padding-right: 20px;
+    border-right: 1px solid #000;
+    height: 60px;
+}
+
+.icone-cabecalho-historico-manutencoes {
+    width: 80px;
+    height: 70px;
+    padding: 10px;
+    background-color: #fedc00;
+    border-radius: 9px;
+}
+
+.cabecalho-historico-manutencoes h2 {
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+    .historico-manutencoes {
+        padding: 16px;
+    }
+    .cabecalho-historico-manutencoes {
+        gap: 8px;
+    }
+    .cabecalho-historico-manutencoes h2 {
+        font-size: 18px;
+    }
+    .cabecalho-historico-manutencoes>svg {
+        width: 24px;
+        height: 24px;
+        flex-shrink: 0;
+    }
+}
+
+.tabela-historico-manutencao {
+    flex: 1;
+    min-width: 0;
+    overflow-y: auto;
+}
+
+
+/* HISTÓRICO COM ROLAGEM INTERNA */
+
+.historico-manutencoes {
+    display: flex;
+    flex-direction: column;
+    background-color: #fff;
+    padding: 20px;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    box-sizing: border-box;
+    min-width: 0;
+    min-height: 0;
+}
+
+.cabecalho-historico-manutencoes {
+    flex-shrink: 0;
+}
+
+.tabela-historico-manutencao {
+    margin-top: 20px;
+    padding: 1px 10px 10px;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: auto;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+}
+
+.tabela-historico-manutencao table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.tabela-historico-manutencao thead th {
+    background-color: #682737;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    color: white;
+}
+
+.tabela-historico-manutencao tbody td {
+    padding: 8px 15px;
+    border-bottom: 1px solid #e5e7eb;
+    text-align: center;
+}
+
+.tabela-historico-manutencao tbody tr {
+    cursor: pointer;
+    transition: background-color 0.9s ease;
+}
+
+.tabela-historico-manutencao tbody tr:hover {
+    background-color: #d3d3d3;
+}
+
+
+/* MANTÉM O CABEÇALHO DA TABELA VISÍVEL */
+
+.tabela-historico-manutencao th:first-child {
+    border-top-left-radius: 9px;
+    padding: 4px 10px;
+}
+
+.tabela-historico-manutencao th:last-child {
+    border-top-right-radius: 9px;
+    padding: 4px 10px;
+}
+
+.tabela-historico-manutencao th:nth-child(2) {
+    width: 40%;
+}
+
+.detalhes-manutencao {
+    display: flex;
+    flex-direction: column;
+    padding: 15px;
+    border: 1px dashed black;
+    margin-top: 20px;
+    border-radius: 10px;
+}
+
+.detalhes-manutencao p {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.detalhes-manutencao span {
+    font-weight: 600;
+    font-size: 19px;
+    padding-left: 10px;
+}
+
+.valores-topo-detalhes {
+    display: grid;
+    grid-template-columns: auto auto;
+    border-bottom: 1px solid #e5e7eb;
+    margin: 10px 0 10px 0;
+    padding-bottom: 10px;
+}
+
+.detalhes-manutencao button {
+    margin-top: 10px;
+    background-color: #d3d3d3;
+    border: none;
+    width: 80px;
+    height: 35px;
+    font-weight: bold;
+    border-radius: 5px;
+    align-self: flex-end;
+}
+
+@media(max-width: 600px) {
+    .valores-topo-detalhes {
+        grid-template-columns: 1fr;
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+    .detalhes-manutencao {}
+    .detalhes-manutencao button {
+        margin-top: 30px;
+        align-self: flex-end;
+    }
+}
