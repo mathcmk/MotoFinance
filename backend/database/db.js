@@ -68,5 +68,26 @@ db.exec(`
         )
     `)
 
+db.exec(`
+        CREATE TABLE IF NOT EXISTS abastecimentos (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            data TEXT NOT NULL,
+            posto TEXT NOT NULL,
+            tipo_combustivel TEXT NOT NULL,
+            valor_centavos INTEGER NOT NULL,
+            valor_desconto_centavos INTEGER NOT NULL DEFAULT 0,
+            litro_mililitros INTEGER NOT NULL,
+            quilometragem INTEGER NOT NULL,
+            observacoes TEXT,
+            criado_em TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+            CHECK (litro_mililitros > 0),
+            CHECK (quilometragem >= 0),
+            CHECK (valor_centavos >= 0),
+            CHECK (valor_desconto_centavos >= 0),
+            CHECK (valor_desconto_centavos <= valor_centavos)
+        );
+    `)
+
     
 module.exports = db
